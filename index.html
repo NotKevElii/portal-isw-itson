@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingeniería en Software · ITSON</title>
+  <link rel="icon" type="image/png" href="assets/PI2_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <!-- Glassmorphism Floating Pills (Logo fuera de cápsula, aparecen tras el recorrido inicial) -->
+  <nav class="floating-pills" id="floatingPills" aria-label="Navegación principal">
+    <a href="index.html" class="brand-logo-free" aria-label="Inicio ITSON">
+      <img src="assets/Itsonlogo.png" alt="Logo ITSON">
+    </a>
+
+    <div class="pill-group pill-links">
+      <a href="#programa" data-i18n="nav_isw">ISW</a>
+      <a href="pages/itson-paths.html" data-i18n="nav_campus">Campus</a>
+      <a href="pages/paths.html" data-i18n="nav_paths">Rutas</a>
+      <a href="pages/chat-bot.html" data-i18n="nav_bot">Asistente virtual</a>
+      <a href="pages/supports.html" data-i18n="nav_supports">Apoyos</a>
+      <a href="pages/plan.html" data-i18n="nav_plan">Plan de estudios</a>
+    </div>
+
+    <div class="pill-group pill-tools">
+      <button type="button" id="lang" aria-label="Cambiar idioma">EN</button>
+      <button type="button" id="theme" class="theme-toggle-btn" aria-label="Cambiar tema">
+        <span class="theme-orbit" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Scroll-Driven 3D Hero Track (Edificio 1800 Walkthrough) -->
+  <header class="hero-scroll-track" id="hero">
+    <div class="hero-sticky-stage">
+      <div
+        class="hero-3d-canvas-wrap"
+        id="hero3dContainer"
+        data-glb="assets/edificio1800.glb"
+        data-photos="assets/edificio-1800-1.jpg,assets/edificio-1800-2.jpg,assets/edificio-1800-3.jpg,assets/edificio-1800-4.jpg"
+        aria-label="Recorrido 3D interactivo Edificio 1800 ITSON"
+      >
+        <canvas id="heroBuildingCanvas"></canvas>
+      </div>
+      <div class="hero-vignette"></div>
+
+      <!-- Top Bar (Logo libre fuera de cápsula) -->
+      <div class="hero-top-bar" id="heroTopBar">
+        <a href="index.html" class="brand-logo-free" aria-label="ITSON Inicio">
+          <img src="assets/Itsonlogo.png" alt="ITSON">
+        </a>
+        <div class="hero-top-controls">
+          <button type="button" id="langTop" aria-label="Cambiar idioma">EN</button>
+          <button type="button" id="themeTop" class="theme-toggle-btn" aria-label="Cambiar tema">
+            <span class="theme-orbit" aria-hidden="true">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 0: Editorial Title Overlay -->
+      <div class="hero-overlay-content" id="heroOverlayContent">
+        <div class="hero-text-block" id="heroTextBlock">
+          <div class="hero-kicker" data-i18n="hero_kicker">ITSON · Licenciatura</div>
+          <h1 data-i18n="hero_title">Ingeniería en <em>software</em></h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Diseña, construye y escala soluciones tecnológicas con arquitectura moderna, rigor técnico y enfoque en impacto real desde Sonora hacia el mundo.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/plan.html" class="btn btn-primary" data-i18n="hero_cta_plan">Explorar plan de estudios</a>
+            <a href="pages/chat-bot.html" class="btn btn-glass" data-i18n="hero_cta_bot">Hablar con PotroBot</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Story Callouts (Aparecen entre cada tramo del scroll del edificio) -->
+      <div class="hero-story-cards" id="heroStoryCards" aria-live="polite">
+        <article class="hero-story-card" data-step="1">
+          <span class="story-step-tag" data-i18n="story_1_tag">01 · Edificio 1800 · Campus Náinari</span>
+          <h2 data-i18n="story_1_title">Sede de Ingeniería en Software</h2>
+          <p data-i18n="story_1_desc">Ubicado en el corazón académico de Unidad Náinari, el Edificio 1800 concentra las aulas interactivas y espacios de colaboración del departamento de Computación y Diseño.</p>
+        </article>
+
+        <article class="hero-story-card" data-step="2">
+          <span class="story-step-tag" data-i18n="story_2_tag">02 · Planta Baja y Alta</span>
+          <h2 data-i18n="story_2_title">Laboratorios de Desarrollo y Pruebas</h2>
+          <p data-i18n="story_2_desc">Equipados para programación, ingeniería de requisitos, bases de datos, desarrollo web/móvil y metodologías ágiles en equipo desde los primeros semestres.</p>
+        </article>
+
+        <article class="hero-story-card" data-step="3">
+          <span class="story-step-tag" data-i18n="story_3_tag">03 · Atención Académica</span>
+          <h2 data-i18n="story_3_title">Cubículos y Tutoría Personalizada</h2>
+          <p data-i18n="story_3_desc">Acceso directo a profesores investigadores, asesoría de proyectos integradores y coordinación académica en el Cubículo 31.</p>
+        </article>
+      </div>
+
+      <!-- Scroll Progress Indicator -->
+      <div class="hero-scroll-cue" id="heroScrollCue">
+        <span data-i18n="hero_scroll_hint">Desliza para recorrer el Edificio 1800</span>
+        <div class="hero-progress-bar"><span id="heroProgressFill"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About the Program -->
+  <section class="section" id="programa">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="about_eyebrow">Sobre la carrera</div>
+          <h2 data-i18n="about_title">Formación práctica para crear tecnología con propósito.</h2>
+        </div>
+        <p class="section-sub" data-i18n="about_sub">
+          Un programa acreditado con enfoque en ingeniería aplicada, desarrollo colaborativo y vinculación directa con la industria.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p data-i18n="about_p1">
+            La carrera de <strong>Ingeniería en Software (ISW)</strong> en el Instituto Tecnológico de Sonora prepara profesionales capaces de liderar el ciclo completo de vida del software: análisis de requerimientos, arquitectura empresarial, desarrollo web y móvil, aseguramiento de calidad (QA), ciberseguridad y despliegue en la nube.
+          </p>
+          <p data-i18n="about_p2">
+            Con un <strong>modelo educativo por competencias de 8 semestres</strong>, desde tus primeros bloques desarrollarás sistemas reales utilizando metodologías ágiles (Scrum/Kanban) en los laboratorios especializados del <strong>Edificio 1800 (Campus Náinari)</strong>, así como en nuestras unidades de <strong>Guaymas y Navojoa</strong>.
+          </p>
+          <p data-i18n="about_p3">
+            <strong>¿Vas a ingresar o ya eres estudiante?</strong> Si aún no conoces la carrera, aquí aprenderás a programar desde cero hasta dominar arquitecturas distribuidas. Si ya cursas ISW, cuentas con certificaciones de industria, estancias profesionales, proyectos integradores y vinculación directa con empresas tecnológicas regionales e internacionales.
+          </p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <b data-i18n="stat_1_val">8</b>
+            <span data-i18n="stat_1_lbl">Semestres · Modelo por competencias</span>
+          </div>
+          <div class="stat-card">
+            <b data-i18n="stat_2_val">3</b>
+            <span data-i18n="stat_2_lbl">Campus: Obregón, Guaymas y Navojoa</span>
+          </div>
+          <div class="stat-card">
+            <b data-i18n="stat_3_val">Ed. 1800</b>
+            <span data-i18n="stat_3_lbl">Laboratorios de cómputo y desarrollo</span>
+          </div>
+          <div class="stat-card">
+            <b data-i18n="stat_4_val">2027</b>
+            <span data-i18n="stat_4_lbl">Convocatoria de admisión abierta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-tag" data-i18n="pillar_1_tag">Para aspirantes</span>
+          <h3 data-i18n="pillar_1_title">No necesitas experiencia previa</h3>
+          <p data-i18n="pillar_1_desc">Inicias con fundamentos de lógica, algoritmos y programación estructurada, avanzando paso a paso hacia bases de datos, ingeniería de requisitos y desarrollo full-stack.</p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-tag" data-i18n="pillar_2_tag">Infraestructura</span>
+          <h3 data-i18n="pillar_2_title">Laboratorios Edificio 1800</h3>
+          <p data-i18n="pillar_2_desc">Acceso a salas de desarrollo ágil, redes, pruebas de software, innovación digital y cubículos de asesoría académica personalizada en Campus Náinari.</p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-tag" data-i18n="pillar_3_tag">Campo laboral</span>
+          <h3 data-i18n="pillar_3_title">Alta empleabilidad global</h3>
+          <p data-i18n="pillar_3_desc">Desempéñate como Ingeniero Full-Stack, Arquitecto Cloud, Líder Técnico (Tech Lead), Ingeniero DevOps, Especialista QA o fundador de tu propia startup tecnológica.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Te ofrecemos: Manual Horizontal Scroll Carousel -->
+  <section class="offers-section" id="ofrecemos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="offers_eyebrow">Te ofrecemos</div>
+          <h2 data-i18n="offers_title">Todo lo que necesitas para tu vida universitaria.</h2>
+        </div>
+        <div class="offers-head-right">
+          <p class="section-sub" data-i18n="offers_sub">
+            Explora el campus, planea tus rutas de transporte, resuelve dudas con el asistente virtual y consulta becas o el plan de estudios.
+          </p>
+          <div class="offers-nav-controls" aria-label="Controles del carrusel">
+            <button type="button" class="offers-nav-btn" id="offersPrev" aria-label="Anterior">←</button>
+            <button type="button" class="offers-nav-btn" id="offersNext" aria-label="Siguiente">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="offers-scroll-viewport" id="offersViewport">
+      <div class="offers-scroll-track" id="offersTrack">
+        <a href="pages/itson-paths.html" class="stream-card">
+          <div class="stream-card-top">
+            <div class="stream-card-head">
+              <span class="tag" data-i18n="card_campus_tag">Recorrido</span>
+              <span class="card-num">01</span>
+            </div>
+            <h3 data-i18n="card_campus_title">Campus Náinari</h3>
+            <p data-i18n="card_campus_desc">Conoce las instalaciones, laboratorios de cómputo, áreas deportivas y espacios de estudio del campus.</p>
+          </div>
+          <div class="stream-card-foot">
+            <span class="go" data-i18n="card_campus_go">Explorar campus →</span>
+          </div>
+        </a>
+
+        <a href="pages/paths.html" class="stream-card">
+          <div class="stream-card-top">
+            <div class="stream-card-head">
+              <span class="tag" data-i18n="card_paths_tag">Movilidad</span>
+              <span class="card-num">02</span>
+            </div>
+            <h3 data-i18n="card_paths_title">Rutas de transporte</h3>
+            <p data-i18n="card_paths_desc">Consulta las líneas de transporte urbano en Ciudad Obregón, paradas cercanas y cómo llegar al campus.</p>
+          </div>
+          <div class="stream-card-foot">
+            <span class="go" data-i18n="card_paths_go">Ver rutas →</span>
+          </div>
+        </a>
+
+        <a href="pages/chat-bot.html" class="stream-card">
+          <div class="stream-card-top">
+            <div class="stream-card-head">
+              <span class="tag" data-i18n="card_bot_tag">IA Universitaria</span>
+              <span class="card-num">03</span>
+            </div>
+            <h3 data-i18n="card_bot_title">Asistente virtual</h3>
+            <p data-i18n="card_bot_desc">Pregunta sobre admisión, costos, becas, horarios y servicios de ISW con respuestas inmediatas 24/7.</p>
+          </div>
+          <div class="stream-card-foot">
+            <span class="go" data-i18n="card_bot_go">Abrir PotroBot →</span>
+          </div>
+        </a>
+
+        <a href="pages/supports.html" class="stream-card">
+          <div class="stream-card-top">
+            <div class="stream-card-head">
+              <span class="tag" data-i18n="card_supports_tag">Financiamiento</span>
+              <span class="card-num">04</span>
+            </div>
+            <h3 data-i18n="card_supports_title">Apoyos y becas</h3>
+            <p data-i18n="card_supports_desc">Descubre becas institucionales, socioeconómicas, deportivas y convocatorias externas disponibles.</p>
+          </div>
+          <div class="stream-card-foot">
+            <span class="go" data-i18n="card_supports_go">Consultar apoyos →</span>
+          </div>
+        </a>
+
+        <a href="pages/plan.html" class="stream-card">
+          <div class="stream-card-top">
+            <div class="stream-card-head">
+              <span class="tag" data-i18n="card_plan_tag">Currícula</span>
+              <span class="card-num">05</span>
+            </div>
+            <h3 data-i18n="card_plan_title">Plan de estudios</h3>
+            <p data-i18n="card_plan_desc">Revisa la malla curricular completa semestre por semestre, créditos, materias y descarga el PDF oficial.</p>
+          </div>
+          <div class="stream-card-foot">
+            <span class="go" data-i18n="card_plan_go">Ver plan ISW →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PotroBot Virtual Assistant Banner with Interactive 3D Potro Mascot -->
+  <section class="section" id="asistente">
+    <div class="wrap">
+      <div class="bot-banner">
+        <div>
+          <div class="bot-badge" data-i18n="bot_badge">Asistente Virtual Oficial · ISW</div>
+          <h2 data-i18n="bot_title">¿Tienes dudas sobre la carrera o el ingreso?</h2>
+          <p data-i18n="bot_desc">
+            PotroBot responde al instante sobre fechas de admisión, evaluación diagnóstica de ingreso, costos de inscripción, becas y vida estudiantil en ITSON.
+          </p>
+          <div class="bot-chips-preview">
+            <span data-i18n="bot_chip_1">¿Cómo me inscribo?</span>
+            <span data-i18n="bot_chip_2">Plan de estudios</span>
+            <span data-i18n="bot_chip_3">Becas y apoyos</span>
+            <span data-i18n="bot_chip_4">Campus disponibles</span>
+          </div>
+          <div class="bot-banner-actions">
+            <button type="button" class="btn btn-primary" id="openWidgetFromMascot" data-i18n="bot_cta">Iniciar conversación con PotroBot</button>
+            <a href="pages/chat-bot.html" class="btn btn-glass" data-i18n="bot_cta_full">Abrir chat completo →</a>
+          </div>
+        </div>
+
+        <div class="bot-visual">
+          <div class="potro-3d-stage" id="potro3dStage" role="button" tabindex="0" aria-label="Mascota 3D Potro ITSON - Haz clic para abrir PotroBot">
+            <canvas id="potroMascotCanvas"></canvas>
+            <div class="potro-3d-pointer" id="potroPointerCallout">
+              <span data-i18n="potro_hint">¡Haz clic aquí para abrir el chat!</span>
+              <span class="pointer-arrow" aria-hidden="true">↘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admission Steps (Sin EXANI-II) -->
+  <section class="section admission-section" id="admision">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="adm_eyebrow">Admisión 2027</div>
+          <h2 data-i18n="adm_title">Tu camino hacia ITSON en cuatro pasos.</h2>
+        </div>
+      </div>
+
+      <div class="adm-grid">
+        <div class="adm-step">
+          <span class="num">01</span>
+          <h3 data-i18n="adm_1_t">Registro en línea</h3>
+          <p data-i18n="adm_1_d">Crea tu solicitud de ingreso en el portal oficial de admisiones de ITSON y carga tu documentación básica.</p>
+        </div>
+        <div class="adm-step">
+          <span class="num">02</span>
+          <h3 data-i18n="adm_2_t">Evaluación diagnóstica</h3>
+          <p data-i18n="adm_2_d">Completa el proceso de valoración académica institucional en línea o en la sede asignada.</p>
+        </div>
+        <div class="adm-step">
+          <span class="num">03</span>
+          <h3 data-i18n="adm_3_t">Resultados</h3>
+          <p data-i18n="adm_3_d">Consulta la publicación oficial de aspirantes aceptados directamente en el portal de admisiones.</p>
+        </div>
+        <div class="adm-step">
+          <span class="num">04</span>
+          <h3 data-i18n="adm_4_t">Inscripción</h3>
+          <p data-i18n="adm_4_d">Entrega tu certificado de bachillerato, selecciona tu horario e inicia clases en agosto.</p>
+        </div>
+      </div>
+
+      <a href="https://www.itson.mx/admisiones" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="adm_cta">
+        Ir al portal de admisión oficial ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer Original -->
+  <footer id="informes">
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <img src="assets/PI.png" alt="ITSON" class="foot-logo">
+          <div class="foot-wordmark">ITSON</div>
+        </div>
+
+        <div class="foot-cols">
+          <div>
+            <h4 data-i18n="foot_col1">Explorar</h4>
+            <ul>
+              <li><a href="#programa" data-i18n="nav_isw">ISW</a></li>
+              <li><a href="pages/itson-paths.html" data-i18n="nav_campus">Campus</a></li>
+              <li><a href="pages/paths.html" data-i18n="nav_paths">Rutas</a></li>
+              <li><a href="pages/chat-bot.html" data-i18n="nav_bot">Asistente virtual</a></li>
+              <li><a href="pages/supports.html" data-i18n="nav_supports">Apoyos</a></li>
+              <li><a href="pages/plan.html" data-i18n="nav_plan">Plan de estudios</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 data-i18n="foot_col2">Contacto Obregón</h4>
+            <ul>
+              <li>Mtra. Martha Eloisa Larrínaga H.</li>
+              <li>Cubículo 31 · Edificio 1800</li>
+              <li><a href="mailto:isw-obregon@itson.edu.mx">isw-obregon@itson.edu.mx</a></li>
+              <li><a href="tel:+526444109001">+52 (644) 410-90-01 ext. 1531</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 data-i18n="foot_col3">Otros Campus</h4>
+            <ul>
+              <li data-i18n="foot_campus_obregon">Campus Náinari · Edificio 1800</li>
+              <li data-i18n="foot_campus_guaymas">Campus Guaymas</li>
+              <li data-i18n="foot_campus_navojoa">Campus Navojoa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-copy" data-i18n="foot_copy">© 2026 Instituto Tecnológico de Sonora · Ingeniería en Software</div>
+    </div>
+
+    <div id="cartel">
+      <div id="run" aria-hidden="true"></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

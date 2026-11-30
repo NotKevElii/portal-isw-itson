@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de Estudios ISW — Ingeniería en Software · ITSON</title>
+  <link rel="icon" type="image/png" href="/assets/PI2_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/plan.css">
+</head>
+<body class="subpage-glass plan-institutional-theme" data-page="plan">
+
+  <!-- Animated Blue Light Orbs / Mesh Ambient Layer -->
+  <div class="plan-ambient-bg" aria-hidden="true">
+    <span class="plan-orb orb-1"></span>
+    <span class="plan-orb orb-2"></span>
+    <span class="plan-orb orb-3"></span>
+    <div class="plan-mesh-grid"></div>
+  </div>
+
+  <!-- Glassmorphism Floating Pills -->
+  <nav class="floating-pills visible is-static-subpage" id="floatingPills" aria-label="Navegación principal">
+    <a href="../index.html" class="brand-logo-free" aria-label="Inicio ITSON">
+      <img src="../assets/Itsonlogo.png" alt="Logo ITSON">
+    </a>
+
+    <div class="pill-group pill-links">
+      <a href="../index.html#programa" data-plan-i18n="nav_isw">ISW</a>
+      <a href="itson-paths.html" data-plan-i18n="nav_campus">Campus</a>
+      <a href="paths.html" data-plan-i18n="nav_paths">Rutas</a>
+      <a href="chat-bot.html" data-plan-i18n="nav_bot">Asistente virtual</a>
+      <a href="supports.html" data-plan-i18n="nav_supports">Apoyos</a>
+      <a href="plan.html" class="active" data-plan-i18n="nav_plan">Plan de estudios</a>
+    </div>
+
+    <div class="pill-group pill-tools">
+      <button type="button" id="lang" aria-label="Cambiar idioma">EN</button>
+      <button type="button" id="theme" class="theme-toggle-btn" aria-label="Cambiar tema">
+        <span class="theme-orbit" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero & PDF Action -->
+  <header class="plan-hero">
+    <div class="wrap">
+      <div class="plan-hero-top">
+        <div>
+          <span class="plan-eyebrow" data-plan-i18n="eyebrow">Mapa Curricular Oficial · 8 Semestres</span>
+          <h1 data-plan-i18n="title">Plan de Estudios ISW</h1>
+          <p class="plan-lead" data-plan-i18n="lead">
+            Explora la estructura académica de Ingeniería en Software por semestre y área de conocimiento, o descarga el mapa curricular oficial en formato PDF.
+          </p>
+        </div>
+
+        <div class="plan-hero-actions">
+          <a
+            href="../assets/PlanISW.pdf"
+            download="PlanISW.pdf"
+            class="btn-plan-pdf"
+            data-plan-i18n="btn_download_pdf"
+          >
+            Descargar PlanISW.pdf ↓
+          </a>
+          <a
+            href="../assets/PlanISW.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-plan-view"
+            data-plan-i18n="btn_open_pdf"
+          >
+            Abrir PDF en pestaña ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="plan-stats-row">
+        <div class="plan-stat-pill">
+          <strong>8</strong>
+          <span data-plan-i18n="stat_semesters">Semestres</span>
+        </div>
+        <div class="plan-stat-pill">
+          <strong>48</strong>
+          <span data-plan-i18n="stat_courses">Asignaturas</span>
+        </div>
+        <div class="plan-stat-pill">
+          <strong>384</strong>
+          <span data-plan-i18n="stat_credits">Créditos totales</span>
+        </div>
+        <div class="plan-stat-pill">
+          <strong>4</strong>
+          <span data-plan-i18n="stat_areas">Áreas de formación</span>
+        </div>
+      </div>
+
+      <!-- Semester & Area Filters -->
+      <div class="plan-controls">
+        <div class="plan-sem-tabs" id="semTabs" role="tablist" aria-label="Filtrar por semestre">
+          <button type="button" class="sem-tab is-active" data-sem="all" data-plan-i18n="sem_all">Todos (1–8)</button>
+          <button type="button" class="sem-tab" data-sem="1">Sem 1</button>
+          <button type="button" class="sem-tab" data-sem="2">Sem 2</button>
+          <button type="button" class="sem-tab" data-sem="3">Sem 3</button>
+          <button type="button" class="sem-tab" data-sem="4">Sem 4</button>
+          <button type="button" class="sem-tab" data-sem="5">Sem 5</button>
+          <button type="button" class="sem-tab" data-sem="6">Sem 6</button>
+          <button type="button" class="sem-tab" data-sem="7">Sem 7</button>
+          <button type="button" class="sem-tab" data-sem="8">Sem 8</button>
+        </div>
+
+        <div class="plan-area-filters" id="areaFilters">
+          <button type="button" class="area-pill is-active" data-area="all" data-plan-i18n="area_all">Todas las áreas</button>
+          <button type="button" class="area-pill" data-area="prog" data-plan-i18n="area_prog">Desarrollo y Arquitectura</button>
+          <button type="button" class="area-pill" data-area="math" data-plan-i18n="area_math">Ciencias Básicas y Datos</button>
+          <button type="button" class="area-pill" data-area="ing" data-plan-i18n="area_ing">Ingeniería de Procesos y QA</button>
+          <button type="button" class="area-pill" data-area="integral" data-plan-i18n="area_integral">Formación Integral y Prácticas</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Curriculum Grid -->
+  <main class="plan-main">
+    <div class="wrap">
+      <div class="semesters-grid" id="semestersGrid"></div>
+    </div>
+  </main>
+
+  <!-- Footer Original -->
+  <footer id="informes">
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <img src="../assets/PI.png" alt="ITSON" class="foot-logo">
+          <div class="foot-wordmark">ITSON</div>
+        </div>
+
+        <div class="foot-cols">
+          <div>
+            <h4 data-plan-i18n="foot_col1">Explorar</h4>
+            <ul>
+              <li><a href="../index.html#programa" data-plan-i18n="nav_isw">ISW</a></li>
+              <li><a href="itson-paths.html" data-plan-i18n="nav_campus">Campus</a></li>
+              <li><a href="paths.html" data-plan-i18n="nav_paths">Rutas</a></li>
+              <li><a href="chat-bot.html" data-plan-i18n="nav_bot">Asistente virtual</a></li>
+              <li><a href="supports.html" data-plan-i18n="nav_supports">Apoyos</a></li>
+              <li><a href="plan.html" data-plan-i18n="nav_plan">Plan de estudios</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 data-plan-i18n="foot_col2">Contacto Obregón</h4>
+            <ul>
+              <li>Mtra. Martha Eloisa Larrínaga H.</li>
+              <li>Cubículo 31 · Edificio 1800</li>
+              <li><a href="mailto:isw-obregon@itson.edu.mx">isw-obregon@itson.edu.mx</a></li>
+              <li><a href="tel:+526444109001">+52 (644) 410-90-01 ext. 1531</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 data-plan-i18n="foot_col3">Otros Campus</h4>
+            <ul>
+              <li data-plan-i18n="foot_campus_obregon">Campus Náinari · Edificio 1800</li>
+              <li data-plan-i18n="foot_campus_guaymas">Campus Guaymas</li>
+              <li data-plan-i18n="foot_campus_navojoa">Campus Navojoa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-copy" data-plan-i18n="foot_copy">© 2026 Instituto Tecnológico de Sonora · Ingeniería en Software</div>
+    </div>
+
+    <div id="cartel">
+      <div id="run" aria-hidden="true"></div>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/plan.js"></script>
+</body>
+</html>

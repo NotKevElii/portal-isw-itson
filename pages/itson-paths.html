@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Náinari — Ingeniería en Software · ITSON</title>
+  <link rel="icon" type="image/png" href="/assets/PI2_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/campus.css">
+</head>
+<body class="subpage-glass" data-page="campus">
+
+  <!-- Glassmorphism Floating Pills -->
+  <nav class="floating-pills visible is-static-subpage" id="floatingPills" aria-label="Navegación principal">
+    <a href="../index.html" class="brand-logo-free" aria-label="Inicio ITSON">
+      <img src="../assets/Itsonlogo.png" alt="Logo ITSON">
+    </a>
+
+    <div class="pill-group pill-links">
+      <a href="../index.html#programa" data-campus-i18n="nav_isw">ISW</a>
+      <a href="itson-paths.html" class="active" data-campus-i18n="nav_campus">Campus</a>
+      <a href="paths.html" data-campus-i18n="nav_paths">Rutas</a>
+      <a href="chat-bot.html" data-campus-i18n="nav_bot">Asistente virtual</a>
+      <a href="supports.html" data-campus-i18n="nav_supports">Apoyos</a>
+      <a href="plan.html" data-campus-i18n="nav_plan">Plan de estudios</a>
+    </div>
+
+    <div class="pill-group pill-tools">
+      <button type="button" id="lang" aria-label="Cambiar idioma">EN</button>
+      <button type="button" id="theme" class="theme-toggle-btn" aria-label="Cambiar tema">
+        <span class="theme-orbit" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="campus-hero">
+    <div class="wrap">
+      <div class="campus-hero-grid">
+        <div>
+          <span class="campus-eyebrow" data-campus-i18n="eyebrow">Unidad Náinari · Ciudad Obregón</span>
+          <h1 data-campus-i18n="hero_title">Bienvenido al campus Nainari</h1>
+          <p class="campus-lead" data-campus-i18n="hero_lead">
+            Ubica fácilmente el Edificio de Ingeniería en Software (LV-1800) y los puntos clave del campus con nuestro mapa 3D en vista superior y guía peatonal interactiva.
+          </p>
+        </div>
+
+        <aside class="campus-guide-box" aria-label="Instrucciones de orientación">
+          <strong data-campus-i18n="guide_title">¿Primera vez en el campus? Así funciona:</strong>
+          <ol class="campus-guide-list">
+            <li data-campus-i18n="guide_step_1"><strong>1. Explora el mapa 3D:</strong> Arrastra para rotar, usa la rueda para acercar o haz clic en cualquier edificio o punto del plano para trazar cómo llegar al <strong>Edificio LV-1800 (Software)</strong>.</li>
+            <li data-campus-i18n="guide_step_2"><strong>2. Sal desde Software:</strong> En el directorio inferior, presiona <em>"Cómo llegar"</em> en cualquier edificio para ver la ruta desde el LV-1800 hacia ese destino.</li>
+            <li data-campus-i18n="guide_step_3"><strong>3. Llévalo contigo:</strong> Descarga el plano oficial en tu celular para consultarlo sin conexión.</li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive 3D Top-Down Campus Map Section -->
+  <main class="campus-main">
+    <div class="wrap">
+      <section class="campus-map-section" aria-label="Mapa interactivo 3D del Campus Náinari">
+        <div class="campus-toolbar">
+          <div class="campus-mode-pills" id="campusModeIndicators">
+            <span class="mode-badge is-to-1800" id="routeDirectionBadge" data-campus-i18n="badge_to_1800">
+              Ruta peatonal → Edificio LV-1800 (Software)
+            </span>
+          </div>
+
+          <div class="campus-toolbar-actions">
+            <button type="button" class="btn-campus-sec" id="resetCameraBtn" data-campus-i18n="btn_reset_view">
+              Vista superior 3D
+            </button>
+            <a href="../assets/Campus.jpg" download="Mapa-Campus-Nainari-ITSON.jpg" class="btn-campus-pri" id="downloadMapBtn" data-campus-i18n="btn_download_map">
+              ⬇ Descargar Mapa
+            </a>
+          </div>
+        </div>
+
+        <div class="campus-stage-grid">
+          <!-- 3D Top-Down Viewport -->
+          <div class="campus-3d-card">
+            <div class="campus-3d-viewport" id="campus3dViewport">
+              <canvas id="campus3dCanvas"></canvas>
+              <div class="campus-3d-labels" id="campus3dLabels" aria-hidden="true"></div>
+
+              <div class="campus-3d-legend">
+                <span><i class="dot-1800"></i> <em data-campus-i18n="legend_1800">Edificio LV-1800 (ISW)</em></span>
+                <span><i class="dot-origin"></i> <em data-campus-i18n="legend_point">Punto seleccionado</em></span>
+                <span><i class="dot-path"></i> <em data-campus-i18n="legend_path">Ruta peatonal</em></span>
+              </div>
+
+              <div class="campus-3d-controls-hint" data-campus-i18n="canvas_hint">
+                Clic en un edificio o suelo para trazar ruta · Arrastra para girar · Rueda para zoom
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Route & Step-by-Step Instructions Panel -->
+          <aside class="campus-route-panel" id="campusRoutePanel" aria-live="polite">
+            <div class="route-panel-head">
+              <span class="route-tag" id="routeTag" data-campus-i18n="panel_tag">Guía peatonal activa</span>
+              <h2 id="routeTitle">Acceso Calle Kino → Edificio LV-1800</h2>
+              <p class="route-subtitle" id="routeSubtitle">Ruta recomendada hacia Ingeniería en Software</p>
+            </div>
+
+            <div class="route-metrics">
+              <div class="metric-box">
+                <b id="routeDistance">165 m</b>
+                <span data-campus-i18n="metric_dist">Distancia aprox.</span>
+              </div>
+              <div class="metric-box">
+                <b id="routeTime">2 min</b>
+                <span data-campus-i18n="metric_time">Caminata estimada</span>
+              </div>
+            </div>
+
+            <div class="route-steps-wrap">
+              <h3 data-campus-i18n="steps_heading">Indicaciones paso a paso</h3>
+              <ol class="route-steps-list" id="routeStepsList"></ol>
+            </div>
+
+            <div class="route-quick-origins">
+              <span class="quick-label" data-campus-i18n="quick_origins_lbl">Accesos rápidos hacia el Edificio 1800:</span>
+              <div class="quick-chips" id="quickOriginChips"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Directory of Key Campus Buildings -->
+      <section class="campus-directory-section" id="directorio">
+        <div class="dir-head">
+          <div>
+            <span class="campus-eyebrow" data-campus-i18n="dir_eyebrow">Directorio Campus Náinari</span>
+            <h2 data-campus-i18n="dir_title">Edificios y puntos clave del campus</h2>
+          </div>
+          <p class="dir-sub" data-campus-i18n="dir_sub">
+            Selecciona <strong>"Cómo llegar"</strong> en cualquier tarjeta para trazar el recorrido peatonal desde el Edificio de Ingeniería en Software (LV-1800) hasta ese punto.
+          </p>
+        </div>
+
+        <div class="buildings-grid" id="buildingsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer Original -->
+  <footer id="informes">
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <img src="../assets/PI.png" alt="ITSON" class="foot-logo">
+          <div class="foot-wordmark">ITSON</div>
+        </div>
+
+        <div class="foot-cols">
+          <div>
+            <h4 data-campus-i18n="foot_col1">Explorar</h4>
+            <ul>
+              <li><a href="../index.html#programa" data-campus-i18n="nav_isw">ISW</a></li>
+              <li><a href="itson-paths.html" data-campus-i18n="nav_campus">Campus</a></li>
+              <li><a href="paths.html" data-campus-i18n="nav_paths">Rutas</a></li>
+              <li><a href="chat-bot.html" data-campus-i18n="nav_bot">Asistente virtual</a></li>
+              <li><a href="supports.html" data-campus-i18n="nav_supports">Apoyos</a></li>
+              <li><a href="plan.html" data-campus-i18n="nav_plan">Plan de estudios</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 data-campus-i18n="foot_col2">Contacto Obregón</h4>
+            <ul>
+              <li>Mtra. Martha Eloisa Larrínaga H.</li>
+              <li>Cubículo 31 · Edificio 1800</li>
+              <li><a href="mailto:isw-obregon@itson.edu.mx">isw-obregon@itson.edu.mx</a></li>
+              <li><a href="tel:+526444109001">+52 (644) 410-90-01 ext. 1531</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 data-campus-i18n="foot_col3">Otros Campus</h4>
+            <ul>
+              <li data-campus-i18n="foot_campus_obregon">Campus Náinari · Edificio 1800</li>
+              <li data-campus-i18n="foot_campus_guaymas">Campus Guaymas</li>
+              <li data-campus-i18n="foot_campus_navojoa">Campus Navojoa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-copy" data-campus-i18n="foot_copy">© 2026 Instituto Tecnológico de Sonora · Ingeniería en Software</div>
+    </div>
+
+    <div id="cartel">
+      <div id="run" aria-hidden="true"></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/campus.js"></script>
+</body>
+</html>

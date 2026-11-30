@@ -1,0 +1,655 @@
+/* =========================================================
+   css/campus.css — Campus Náinari 3D Top-Down Map & Directory
+   ========================================================= */
+
+body.subpage-glass {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ========================
+   HERO & NEWCOMER GUIDE
+   ======================== */
+.campus-hero {
+  padding: 28px 0 36px;
+  background: radial-gradient(circle at 85% 15%, rgba(31, 111, 229, 0.1), transparent 55%),
+              var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.campus-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.campus-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.campus-hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.campus-lead {
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.campus-guide-box {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.campus-guide-box strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.campus-guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campus-guide-list li {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.campus-guide-list li strong,
+.campus-guide-list li em {
+  display: inline;
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ========================
+   TOOLBAR & ACTION BUTTONS
+   ======================== */
+.campus-main {
+  padding: 36px 0 88px;
+}
+
+.campus-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(31, 111, 229, 0.12);
+  color: var(--blue);
+  border: 1px solid rgba(31, 111, 229, 0.25);
+}
+
+.mode-badge.is-from-1800 {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0284c7;
+  border-color: rgba(14, 165, 233, 0.35);
+}
+
+[data-theme="dark"] .mode-badge {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.campus-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-campus-sec,
+.btn-campus-pri {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-campus-sec {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-campus-sec:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.btn-campus-pri {
+  background: var(--blue);
+  color: #ffffff;
+  border: 1px solid var(--blue);
+  box-shadow: 0 10px 24px rgba(31, 111, 229, 0.28);
+}
+
+.btn-campus-pri:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+/* ========================
+   3D VIEWPORT & ROUTE PANEL GRID
+   ======================== */
+.campus-stage-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-bottom: 64px;
+}
+
+.campus-3d-card {
+  background: #07122a;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(7, 18, 42, 0.16);
+}
+
+.campus-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 590px;
+  background: radial-gradient(circle at 50% 45%, #0e244d 0%, #050d20 100%);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.campus-3d-viewport:active {
+  cursor: grabbing;
+}
+
+#campus3dCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Projected 3D Floating Building Labels */
+.campus-3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.map-3d-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(7, 18, 42, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.map-3d-tag:hover {
+  transform: translate(-50%, -108%) scale(1.06);
+  border-color: #38bdf8;
+}
+
+.map-3d-tag.is-isw {
+  background: #1f6fe5;
+  border-color: #bae6fd;
+  color: #ffffff;
+  font-size: 11px;
+  z-index: 4;
+}
+
+.map-3d-tag.is-selected {
+  background: #f59e0b;
+  border-color: #fef3c7;
+  color: #07122a;
+  z-index: 5;
+}
+
+.campus-3d-legend {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(7, 18, 42, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f0;
+  pointer-events: none;
+}
+
+.campus-3d-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.campus-3d-legend em {
+  font-style: normal;
+}
+
+.campus-3d-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-1800 { background: #1f6fe5; box-shadow: 0 0 8px #38bdf8; }
+.dot-origin { background: #f59e0b; box-shadow: 0 0 8px #fbbf24; }
+.dot-path { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+.campus-3d-controls-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(7, 18, 42, 0.65);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+/* ========================
+   ROUTE DETAILS PANEL
+   ======================== */
+.campus-route-panel {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.route-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.route-panel-head h2 {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.route-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.route-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.metric-box b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1.15;
+}
+
+.metric-box span {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.route-steps-wrap h3 {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.route-steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 215px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.route-steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+.step-bullet {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(31, 111, 229, 0.14);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.route-quick-origins {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.quick-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-chip-btn {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-chip-btn:hover,
+.quick-chip-btn.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+/* ========================
+   KEY BUILDINGS DIRECTORY
+   ======================== */
+.campus-directory-section {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.dir-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.dir-head h2 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.dir-sub {
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.buildings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bldg-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bldg-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue);
+  box-shadow: 0 16px 34px rgba(31, 111, 229, 0.1);
+}
+
+.bldg-card.is-home-1800 {
+  background: linear-gradient(150deg, rgba(31, 111, 229, 0.12) 0%, var(--soft) 65%);
+  border-color: rgba(31, 111, 229, 0.38);
+}
+
+.bldg-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bldg-code {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(31, 111, 229, 0.12);
+  color: var(--blue);
+}
+
+[data-theme="dark"] .bldg-code {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.bldg-zone {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bldg-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.bldg-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.bldg-tip {
+  font-size: 12.5px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 11px;
+  line-height: 1.5;
+}
+
+.bldg-tip strong {
+  color: var(--blue);
+}
+
+.bldg-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-how-to-get {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-how-to-get:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.btn-how-to-get.is-origin-btn {
+  background: transparent;
+  color: var(--blue);
+}
+
+[data-theme="dark"] .btn-how-to-get.is-origin-btn {
+  color: #7dd3fc;
+  border-color: #7dd3fc;
+}
+
+.btn-how-to-get.is-origin-btn:hover {
+  background: rgba(31, 111, 229, 0.12);
+}
+
+/* ========================
+   RESPONSIVE
+   ======================== */
+@media (max-width: 1040px) {
+  .campus-hero-grid,
+  .campus-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-3d-viewport {
+    height: 460px;
+  }
+
+  .buildings-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .buildings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-3d-viewport {
+    height: 390px;
+  }
+}
